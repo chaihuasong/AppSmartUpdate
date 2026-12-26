@@ -10,9 +10,9 @@ import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Build;
 import android.os.IBinder;
-import android.support.annotation.Nullable;
-import android.support.v4.app.NotificationCompat;
-import android.support.v4.content.FileProvider;
+import androidx.annotation.Nullable;
+import androidx.core.app.NotificationCompat;
+import androidx.core.content.FileProvider;
 import android.util.Log;
 import android.widget.Toast;
 
@@ -171,7 +171,7 @@ public class UpdateService extends Service implements IAppUploadTask.CallBack {
             // 异常情况
             builder.setContentTitle(title);
             builder.setContentText("自动更新发生异常,点击查看详情");
-            android.support.v4.app.NotificationCompat.BigTextStyle style = new android.support.v4.app.NotificationCompat.BigTextStyle();
+            androidx.core.app.NotificationCompat.BigTextStyle style = new androidx.core.app.NotificationCompat.BigTextStyle();
             style.bigText(content);
             style.setBigContentTitle(title);
             builder.setStyle(style);

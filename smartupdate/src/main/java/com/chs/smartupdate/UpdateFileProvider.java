@@ -1,6 +1,6 @@
 package com.chs.smartupdate;
 
-import android.support.v4.content.FileProvider;
+import androidx.core.content.FileProvider;
 
 /**
  * @author lwy 2018/9/2

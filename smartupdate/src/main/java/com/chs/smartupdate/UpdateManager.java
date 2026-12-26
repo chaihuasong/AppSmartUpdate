@@ -423,9 +423,11 @@ public class UpdateManager {
                 } else {
                     tip = "正在下载更新中...";
                 }
-                UpdateDialog updateDialog = mUpdateDialogTarget == null
-                        ? null : mUpdateDialogTarget.get();
-                if (mActivityTarget != null && mActivityTarget.get() != null
+                WeakReference<UpdateDialog> dialogTarget = mUpdateDialogTarget;
+                UpdateDialog updateDialog = dialogTarget == null ? null : dialogTarget.get();
+                WeakReference<Activity> activityTarget = mActivityTarget;
+                Activity activity = activityTarget == null ? null : activityTarget.get();
+                if (activity != null
                         && updateDialog != null && updateDialog.isShowing()) {
                     updateDialog.setProgress(percent);
                     updateDialog.setUpdateTitle(tip);
@@ -443,9 +445,14 @@ public class UpdateManager {
         mDispatcher.dispatch(new Runnable() {
             @Override
             public void run() {
-                if (mUpdateDialogTarget.get() != null)
-                    mUpdateDialogTarget.get().dismiss();
-                mUpdateDialogTarget = null;
+                WeakReference<UpdateDialog> target = mUpdateDialogTarget;
+                UpdateDialog dialog = target == null ? null : target.get();
+                if (dialog != null) {
+                    dialog.dismiss();
+                }
+                if (mUpdateDialogTarget == target) {
+                    mUpdateDialogTarget = null;
+                }
                 for (IUpdateCallback iUpdateCallback : UpdateManager.getInstance().mListener) {
                     iUpdateCallback.onCompleted();
                 }
@@ -458,12 +465,19 @@ public class UpdateManager {
         mDispatcher.dispatch(new Runnable() {
             @Override
             public void run() {
-                if (mUpdateDialogTarget.get() != null)
-                    mUpdateDialogTarget.get().dismiss();
-                mUpdateDialogTarget = null;
+                WeakReference<UpdateDialog> target = mUpdateDialogTarget;
+                UpdateDialog dialog = target == null ? null : target.get();
+                if (dialog != null) {
+                    dialog.dismiss();
+                }
+                if (mUpdateDialogTarget == target) {
+                    mUpdateDialogTarget = null;
+                }
+                WeakReference<Activity> activityTarget = mActivityTarget;
+                Activity activity = activityTarget == null ? null : activityTarget.get();
                 if (UpdateManager.getInstance().mListener.size() == 0
-                        && mActivityTarget.get() != null) {
-                    ToastUtil.toast(mActivityTarget.get(), error);
+                        && activity != null) {
+                    ToastUtil.toast(activity, error);
                 } else {
                     for (IUpdateCallback iUpdateCallback : UpdateManager.getInstance().mListener) {
                         iUpdateCallback.onError(error);
